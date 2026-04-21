@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Background color -->
+    <item android:drawable="@color/background" />
+    
+    <!-- Optional: Gradient overlay -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="@color/primary_light"
+                android:endColor="@color/background"
+                android:angle="135"
+                android:alpha="0.1" />
+        </shape>
+    </item>
+</layer-list>

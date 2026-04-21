@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Store Pet</string>
+    <string name="welcome_message">Chăm sóc thú cưng của bạn</string>
+    <string name="splash_loading">Đang tải…</string>
+    
+    <!-- Navigation -->
+    <string name="nav_home">Trang chủ</string>
+    <string name="nav_pets">Thú cưng</string>
+    <string name="nav_shop">Cửa hàng</string>
+    <string name="nav_appointments">Lịch hẹn</string>
+    <string name="nav_chat">Chat</string>
+</resources>

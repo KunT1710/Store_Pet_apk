@@ -1,0 +1,479 @@
+KunT 
+TÀI LIỆU MÔ TẢ DATABASE 
+HỆ THỐNG STORE PET 
+Mô hình dữ liệu cho đồ án quản lý cửa hàng thú cưng  
+Phạm vi 
+Một cửa hàng thú cưng, hỗ trợ khách hàng, thú cưng, dịch vụ, lịch 
+hẹn, sale, đơn hàng, kho sản phẩm và đánh giá. 
+Công nghệ DB 
+MongoDB; liên kết giữa các model thông qua ObjectId và 
+reference logic. 
+Lưu ý thiết kế: Tên gọi được mô tả theo kiểu model/collection. Dù MongoDB không có khóa ngoại cứng như 
+hệ quản trị quan hệ, tài liệu vẫn mô tả quan hệ nghiệp vụ giữa các model để phục vụ thiết kế API, validation 
+và truy vấn dữ liệu. 
+1. Danh sách model và chức năng 
+Nhóm model được chia theo từng phân hệ nghiệp vụ để dễ quản lý, dễ đọc và thuận tiện khi xây dựng API 
+cho backend Node.js/Express. Mỗi model bên dưới đều có vai trò riêng trong hệ thống. 
+1.1. Nhóm người dùng và phân quyền 
+Model 
+Chức năng chính 
+Nhóm 
+roles 
+Lưu danh sách vai trò trong hệ thống như admin, 
+staff, customer. Model này dùng để phân quyền 
+truy cập, kiểm soát chức năng và xác định phạm 
+vi thao tác của người dùng. 
+Nhóm người dùng và phân 
+quyền 
+users 
+Lưu tài khoản đăng nhập hệ thống, gồm thông 
+tin xác thực và dữ liệu hồ sơ cơ bản như họ tên, 
+email, số điện thoại, avatar và trạng thái tài 
+khoản. Đây là model gốc cho các thực thể đăng 
+nhập. 
+Nhóm người dùng và phân 
+quyền 
+customers 
+Lưu thông tin nghiệp vụ của khách hàng: địa chỉ, 
+ngày sinh, hạng thành viên, điểm tích lũy, tổng 
+chi tiêu. Model này giúp tách phần tài khoản với 
+phần kinh doanh. 
+Nhóm người dùng và phân 
+quyền 
+staffs 
+Lưu thông tin nghiệp vụ của nhân viên cửa hàng 
+như mã nhân viên, vị trí, ngày vào làm, trạng 
+thái làm việc. Model này phục vụ quản lý lịch 
+hẹn, hóa đơn, kho và hồ sơ chăm sóc do nhân 
+viên xử lý. 
+Nhóm người dùng và phân 
+quyền 
+KunT 
+1.2. Nhóm thú cưng 
+Model 
+Chức năng chính 
+Nhóm 
+pet_types 
+Lưu loại thú cưng như chó, mèo, thỏ, hamster. 
+Đây là model danh mục nền để phân loại thú 
+cưng, dịch vụ và giá dịch vụ. 
+Nhóm thú cưng 
+pet_breeds 
+Lưu giống của từng loại thú cưng, ví dụ chó có 
+poodle, corgi; mèo có anh lông ngắn, ba tư. 
+Model này hỗ trợ mô tả chi tiết hồ sơ pet. 
+Nhóm thú cưng 
+pets 
+Lưu hồ sơ thú cưng của khách hàng gồm tên, 
+loại, giống, giới tính, ngày sinh, cân nặng, màu 
+lông, tình trạng sức khỏe, ghi chú và ảnh. Đây 
+là model trung tâm của toàn bộ phân hệ thú 
+cưng. 
+Nhóm thú cưng 
+pet_medical_records 
+Lưu hồ sơ khám chữa hoặc ghi nhận y tế cho 
+từng thú cưng: triệu chứng, chẩn đoán, hướng 
+điều trị, ghi chú và nhân viên phụ trách. 
+Nhóm thú cưng 
+vaccinations 
+Lưu lịch sử tiêm phòng của thú cưng: tên 
+vaccine, mũi số mấy, ngày tiêm, ngày nhắc tiếp 
+theo và ghi chú liên quan. 
+Nhóm thú cưng 
+1.3. Nhóm dịch vụ 
+Model 
+Chức năng chính 
+Nhóm 
+service_categories 
+Lưu danh mục dịch vụ như grooming, khám 
+bệnh, tiêm phòng, spa, lưu trú. Model này giúp 
+gom các dịch vụ cùng nhóm. 
+Nhóm dịch vụ 
+services 
+Lưu thông tin chi tiết từng dịch vụ: tên dịch vụ, 
+mô tả, thời lượng, giá cơ bản, trạng thái hoạt 
+động. Đây là model chính của phân hệ dịch vụ. 
+Nhóm dịch vụ 
+service_pet_types 
+Là model liên kết giữa dịch vụ và loại thú cưng. 
+Dùng để xác định dịch vụ nào áp dụng cho chó, 
+mèo hay nhiều loại thú cưng cùng lúc. 
+Nhóm dịch vụ 
+service_prices 
+Lưu các mức giá biến thiên của dịch vụ theo 
+loại thú cưng, khoảng cân nặng hoặc kích cỡ. 
+Model này giúp hệ thống phản ánh giá thực tế 
+của cửa hàng. 
+Nhóm dịch vụ 
+KunT 
+1.4. Nhóm lịch hẹn và sử dụng dịch vụ 
+Model 
+Chức năng chính 
+Nhóm 
+appointments 
+Lưu lịch đặt dịch vụ của khách hàng cho từng 
+thú cưng: ngày hẹn, giờ hẹn, trạng thái, ghi chú 
+và nhân viên tạo hoặc phụ trách lịch. 
+Nhóm lịch hẹn và sử dụng 
+dịch vụ 
+appointment_services 
+Lưu danh sách dịch vụ cụ thể trong một lịch 
+hẹn. Một lịch hẹn có thể gồm nhiều dịch vụ 
+như tắm, cắt móng, vệ sinh tai. 
+Nhóm lịch hẹn và sử dụng 
+dịch vụ 
+ 
+1.5. Nhóm khuyến mãi và sale 
+Model 
+Chức năng chính 
+Nhóm 
+promotions 
+Lưu thông tin chương trình khuyến mãi: mã 
+giảm giá, tên chương trình, kiểu giảm, giá trị 
+giảm, thời gian áp dụng, điều kiện sử dụng và 
+trạng thái. 
+Nhóm khuyến mãi và sale 
+promotion_targets 
+Xác định khuyến mãi áp dụng cho đối tượng 
+nào, ví dụ khách hàng, thú cưng, loại thú cưng, 
+dịch vụ hoặc đơn hàng. Model này giúp chính 
+sách sale linh hoạt. 
+Nhóm khuyến mãi và sale 
+customer_promotions 
+Lưu các khuyến mãi hoặc voucher được cấp 
+riêng cho từng khách hàng và trạng thái đã 
+dùng hay chưa. 
+Nhóm khuyến mãi và sale 
+1.6. Nhóm đơn hàng và thanh toán 
+Model 
+Chức năng chính 
+Nhóm 
+orders 
+Lưu hóa đơn hoặc đơn hàng phát sinh từ dịch 
+vụ, sản phẩm hoặc lịch hẹn. Model này chứa 
+tổng tiền, giảm giá, thành tiền, trạng thái đơn và 
+trạng thái thanh toán. 
+Nhóm đơn hàng và thanh 
+toán 
+order_items 
+Lưu từng dòng chi tiết trong đơn hàng. Một 
+order có thể chứa dịch vụ hoặc sản phẩm, mỗi 
+dòng có số lượng, đơn giá và thành tiền. 
+Nhóm đơn hàng và thanh 
+toán 
+payments 
+Lưu thông tin thanh toán cho đơn hàng: phương 
+thức thanh toán, số tiền, thời điểm thanh toán, 
+mã giao dịch và trạng thái thanh toán. 
+Nhóm đơn hàng và thanh 
+toán 
+KunT 
+1.7. Nhóm sản phẩm và kho 
+Model 
+Chức năng chính 
+Nhóm 
+product_categories 
+Lưu danh mục sản phẩm như thức ăn, phụ kiện, 
+đồ chơi, thuốc. Model này phục vụ quản lý bán 
+lẻ trong cửa hàng. 
+Nhóm sản phẩm và kho 
+products 
+Lưu thông tin từng sản phẩm: tên, mô tả, giá 
+bán, tồn kho hiện tại, ảnh, trạng thái kinh 
+doanh. Model này bổ sung cho phần dịch vụ để 
+hệ thống giống một cửa hàng hoàn chỉnh. 
+Nhóm sản phẩm và kho 
+inventory_logs 
+Lưu lịch sử nhập kho, xuất kho hoặc điều chỉnh 
+kho của từng sản phẩm; đồng thời ghi nhận 
+nhân viên thao tác và lý do điều chỉnh. 
+Nhóm sản phẩm và kho 
+1.8. Nhóm đánh giá và phản hồi 
+Model 
+Chức năng chính 
+Nhóm 
+reviews 
+Lưu đánh giá của khách hàng cho dịch vụ đã sử 
+dụng, có thể gắn với thú cưng tương ứng và nội 
+dung nhận xét sau khi trải nghiệm. 
+Nhóm đánh giá và phản hồi 
+ 
+2. Mô tả mối liên hệ giữa toàn bộ model 
+Phần này mô tả đầy đủ quan hệ nghiệp vụ giữa các model. Khi triển khai MongoDB, các liên kết này thường 
+được lưu bằng ObjectId tham chiếu sang document khác hoặc nhúng dữ liệu con vào document cha tùy nhu 
+cầu truy vấn. 
+2.1. Quan hệ trong nhóm người dùng 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+roles 
+1 - n 
+users 
+Một vai trò có thể gán cho nhiều tài 
+khoản; mỗi user chỉ thuộc một role. 
+users 
+1 - 1 
+customers 
+Một tài khoản khách hàng có một hồ 
+sơ customer; customer luôn tham 
+chiếu về user gốc. 
+users 
+1 - 1 
+staffs 
+Một tài khoản nhân viên có một hồ 
+sơ staff để quản lý nghiệp vụ nội bộ. 
+KunT 
+2.2. Quan hệ từ khách hàng đến thú cưng 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+customers 
+1 - n 
+pets 
+Một khách hàng có thể sở hữu 
+nhiều thú cưng; mỗi pet chỉ thuộc 
+một khách hàng. 
+pet_types 
+1 - n 
+pet_breeds 
+Một loại thú cưng có nhiều giống; 
+mỗi giống chỉ thuộc về một loại. 
+pet_types 
+1 - n 
+pets 
+Mỗi pet phải thuộc một loại thú 
+cưng cụ thể như chó hoặc mèo. 
+pet_breeds 
+1 - n 
+pets 
+Một giống có thể xuất hiện ở nhiều 
+pet; mỗi pet có thể tham chiếu một 
+breed phù hợp. 
+pets 
+1 - n 
+pet_medical_records 
+Một thú cưng có thể có nhiều hồ sơ 
+y tế theo từng lần khám hoặc ghi 
+nhận chăm sóc. 
+staffs 
+1 - n 
+pet_medical_records 
+Một nhân viên có thể lập nhiều hồ 
+sơ y tế cho nhiều thú cưng khác 
+nhau. 
+pets 
+1 - n 
+vaccinations 
+Mỗi pet có thể có nhiều lần tiêm 
+vaccine trong suốt vòng đời. 
+2.3. Quan hệ trong nhóm dịch vụ 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+service_categories 
+1 - n 
+services 
+Một danh mục dịch vụ có nhiều 
+dịch vụ cụ thể. 
+services 
+n - n 
+pet_types 
+Quan hệ nhiều - nhiều được triển 
+khai qua model service_pet_types 
+để xác định dịch vụ áp dụng cho 
+loại thú nào. 
+services 
+1 - n 
+service_prices 
+Một dịch vụ có thể có nhiều mức 
+giá theo cân nặng hoặc loại thú 
+cưng. 
+pet_types 
+1 - n 
+service_prices 
+Một loại thú cưng có thể xuất hiện 
+trong nhiều bản ghi giá của các dịch 
+KunT 
+vụ khác nhau. 
+2.4. Quan hệ trong nhóm lịch hẹn 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+customers 
+1 - n 
+appointments 
+Một khách hàng có thể đặt nhiều 
+lịch hẹn cho các thú cưng khác 
+nhau. 
+pets 
+1 - n 
+appointments 
+Một thú cưng có thể đến cửa hàng 
+nhiều lần, mỗi lần là một 
+appointment. 
+staffs 
+1 - n 
+appointments 
+Một nhân viên có thể tạo hoặc phụ 
+trách nhiều lịch hẹn. 
+appointments 
+1 - n 
+appointment_services 
+Một lịch hẹn có thể bao gồm nhiều 
+dịch vụ. 
+services 
+1 - n 
+appointment_services 
+Một dịch vụ có thể được sử dụng 
+trong nhiều lịch hẹn khác nhau. 
+2.5. Quan hệ trong nhóm khuyến mãi 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+promotions 
+1 - n 
+promotion_targets 
+Một chương trình khuyến mãi có 
+thể áp dụng cho nhiều đối tượng 
+khác nhau. 
+promotion_targets 
+linh hoạt 
+customers / pets / 
+pet_types / services / 
+orders 
+Model này dùng cặp target_type và 
+target_id để chỉ rõ đối tượng được 
+hưởng khuyến mãi. 
+customers 
+n - n 
+promotions 
+Quan hệ nhiều - nhiều qua 
+customer_promotions để cấp 
+voucher hoặc ưu đãi riêng cho từng 
+khách hàng. 
+customers 
+1 - n 
+customer_promotions 
+Một khách hàng có thể sở hữu nhiều 
+voucher hoặc ưu đãi được cấp phát. 
+promotions 
+1 - n 
+customer_promotions 
+Một khuyến mãi có thể được cấp 
+cho nhiều khách hàng. 
+KunT 
+2.6. Quan hệ trong nhóm đơn hàng và thanh toán 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+customers 
+1 - n 
+orders 
+Một khách hàng có thể phát sinh 
+nhiều đơn hàng trong thời gian sử 
+dụng dịch vụ hoặc mua sản phẩm. 
+pets 
+1 - n 
+orders 
+Một pet có thể gắn với nhiều order 
+nếu đơn hàng liên quan trực tiếp 
+đến pet đó. 
+appointments 
+1 - 1 hoặc 1 - n 
+orders 
+Thông thường một lịch hẹn hoàn tất 
+sẽ sinh một order; hệ thống có thể 
+mở rộng thành nhiều order nếu cần. 
+promotions 
+1 - n 
+orders 
+Một chương trình khuyến mãi có 
+thể được áp dụng cho nhiều order. 
+staffs 
+1 - n 
+orders 
+Một nhân viên có thể lập hoặc xác 
+nhận nhiều hóa đơn. 
+orders 
+1 - n 
+order_items 
+Một đơn hàng gồm nhiều dòng chi 
+tiết dịch vụ hoặc sản phẩm. 
+orders 
+1 - n 
+payments 
+Một đơn hàng có thể có một hoặc 
+nhiều lần thanh toán. 
+2.7. Quan hệ trong nhóm sản phẩm và kho 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+product_categories 
+1 - n 
+products 
+Một danh mục sản phẩm chứa 
+nhiều sản phẩm khác nhau. 
+products 
+1 - n 
+inventory_logs 
+Mỗi sản phẩm có nhiều bản ghi 
+nhập kho, xuất kho hoặc điều 
+chỉnh tồn. 
+staffs 
+1 - n 
+inventory_logs 
+Một nhân viên có thể thực hiện 
+nhiều thao tác kho trên nhiều sản 
+phẩm. 
+2.8. Quan hệ trong nhóm đánh giá 
+Model A 
+Quan hệ 
+Model B 
+Ý nghĩa nghiệp vụ 
+KunT 
+customers 
+1 - n 
+reviews 
+Một khách hàng có thể đánh giá 
+nhiều dịch vụ sau nhiều lần sử 
+dụng. 
+pets 
+1 - n 
+reviews 
+Một review có thể gắn với pet đã sử 
+dụng dịch vụ để tăng độ chính xác 
+ngữ cảnh. 
+services 
+1 - n 
+reviews 
+Một dịch vụ có thể nhận nhiều đánh 
+giá từ nhiều khách hàng khác nhau. 
+3. Tóm tắt mô hình tổng thể 
+Toàn bộ database của hệ thống Store Pet xoay quanh ba trục chính: khách hàng và thú cưng, dịch vụ và lịch 
+hẹn, bán hàng và thanh toán. Những trục này được bổ trợ bởi các model về phân quyền, khuyến mãi, kho sản 
+phẩm và đánh giá để tạo thành một hệ thống quản lý cửa hàng thú cưng đầy đủ. 
+• 
+Trục 1 – Khách hàng và thú cưng: users, customers, pets, pet_types, pet_breeds, pet_medical_records, 
+vaccinations. 
+• 
+Trục 2 – Dịch vụ và chăm sóc: service_categories, services, service_pet_types, service_prices, 
+appointments, appointment_services. 
+• 
+Trục 3 – Kinh doanh và vận hành: promotions, promotion_targets, customer_promotions, orders, 
+order_items, payments, product_categories, products, inventory_logs, reviews. 
+Khi triển khai bằng MongoDB, hệ thống nên ưu tiên reference cho những model lớn và thường xuyên truy vấn 
+độc lập như users, customers, pets, services, appointments, orders và products. Các phần tử con như 
+appointment_services, order_items hoặc payments có thể cân nhắc nhúng trong document cha nếu nghiệp vụ 
+và hiệu năng phù hợp. 
+4. Kết luận 
+Bộ model hiện tại đã đủ để triển khai một hệ thống quản lý cho một cửa hàng thú cưng đơn lẻ. Hệ thống hỗ 
+trợ quản lý tài khoản, khách hàng, hồ sơ thú cưng, dịch vụ chăm sóc, lịch hẹn, khuyến mãi, bán hàng, thanh 
+toán, quản lý kho và đánh giá dịch vụ. Đây là nền tảng phù hợp để phát triển tiếp backend Node.js/Express và 
+frontend Android trong đồ án. 

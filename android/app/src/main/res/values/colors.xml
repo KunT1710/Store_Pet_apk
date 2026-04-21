@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Primary Colors - Warm Orange (friendly, energetic) -->
+    <color name="primary">#FF6B35</color>
+    <color name="primary_light">#FF8F65</color>
+    <color name="primary_dark">#E54A1F</color>
+    
+    <!-- Secondary - Teal (trust, health) -->
+    <color name="secondary">#00BFA5</color>
+    <color name="secondary_light">#4DE8D0</color>
+    
+    <!-- Neutral Colors -->
+    <color name="background">#FFFBF7</color> <!-- Warm cream -->
+    <color name="surface">#FFFFFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Semantic Colors -->
+    <color name="error">#D32F2F</color>
+    <color name="success">#4CAF50</color>
+    <color name="warning">#FFC107</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#1A1A1A</color>
+    <color name="text_secondary">#666666</color>
+    <color name="text_on_primary">#FFFFFF</color>
+</resources>

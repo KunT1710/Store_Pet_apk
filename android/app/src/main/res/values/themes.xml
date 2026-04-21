@@ -1,0 +1,28 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.Android" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Customize your light theme here. -->
+        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <item name="colorPrimary">@color/primary</item>
+        <item name="colorSecondary">@color/secondary</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.Android" parent="Base.Theme.Android" />
+    
+    <!-- Splash Screen Theme - Custom (hỗ trợ API 24+) -->
+    <style name="Theme.Android.Splash" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Background -->
+        <item name="android:windowBackground">@drawable/splash_background</item>
+        <!-- No title/fullscreen -->
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <!-- Status bar -->
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <!-- Transition to main theme -->
+        <item name="postSplashScreenTheme">@style/Theme.Android</item>
+    </style>
+</resources>
