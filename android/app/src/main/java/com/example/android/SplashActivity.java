@@ -1,55 +1,64 @@
 package com.example.android;
 
+import android.animation.Animator;
+import android.animation.AnimatorListenerAdapter;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.splashscreen.SplashScreen;
 import com.airbnb.lottie.LottieAnimationView;
-import android.animation.Animator;
-import android.animation.AnimatorListenerAdapter;
 
 public class SplashActivity extends AppCompatActivity {
 
     private LottieAnimationView lottieAnimationView;
-    private static final int SPLASH_DURATION = 3000; // 3 seconds
+    private boolean isNavigating = false;
+    private static final int MAX_WAIT_TIME = 4000; // 4 seconds backup
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Khởi tạo SplashScreen API (nên gọi trước super.onCreate)
+        SplashScreen.installSplashScreen(this);
+        
         super.onCreate(savedInstanceState);
-        
-        // Set splash theme before setContentView (for smooth transition)
-        setTheme(R.style.Theme_Android_Splash);
-        
         setContentView(R.layout.activity_splash);
 
-        // Initialize Lottie
-        lottieAnimationView = findViewById(R.id.lottieAnimationView);
-        
-        // Set animation listener
-        lottieAnimationView.addAnimatorListener(new AnimatorListenerAdapter() {
-            @Override
-            public void onAnimationEnd(Animator animation) {
-                super.onAnimationEnd(animation);
-                // Animation ended, navigate to main
-                navigateToMain();
-            }
-        });
+        // Áp dụng theme splash (nếu manifest chưa áp dụng đúng)
+        setTheme(R.style.Theme_Android_Splash);
 
-        // Alternative: Use Handler with delay (if animation doesn't have end listener)
+        lottieAnimationView = findViewById(R.id.lottieAnimationView);
+
+        // Đảm bảo animation được chạy
+        if (lottieAnimationView != null) {
+            lottieAnimationView.playAnimation();
+            
+            lottieAnimationView.addAnimatorListener(new AnimatorListenerAdapter() {
+                @Override
+                public void onAnimationEnd(Animator animation) {
+                    navigateToMain();
+                }
+            });
+        }
+
+        // Backup: Tự động chuyển màn hình sau một khoảng thời gian nếu animation lỗi hoặc quá dài
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
             if (!isFinishing()) {
                 navigateToMain();
             }
-        }, SPLASH_DURATION);
+        }, MAX_WAIT_TIME);
     }
 
-    private void navigateToMain() {
-        startActivity(new Intent(SplashActivity.this, MainActivity.class));
-        finish();
-        
-        // Add transition animation
-        overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+    private synchronized void navigateToMain() {
+        if (!isNavigating) {
+            isNavigating = true;
+            Intent intent = new Intent(SplashActivity.this, MainActivity.class);
+            startActivity(intent);
+            finish();
+            
+            // Hiệu ứng chuyển cảnh mượt mà
+            overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out);
+        }
     }
 
     @Override
