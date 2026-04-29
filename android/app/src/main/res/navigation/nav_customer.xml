@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_customer"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.android.ui.customer.home.HomeFragment"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/productListFragment"
+        android:name="com.example.android.ui.customer.product.ProductListFragment"
+        tools:layout="@layout/fragment_product_list" />
+
+    <fragment
+        android:id="@+id/serviceListFragment"
+        android:name="com.example.android.ui.customer.service.ServiceListFragment"
+        tools:layout="@layout/fragment_service_list" />
+
+    <fragment
+        android:id="@+id/cartFragment"
+        android:name="com.example.android.ui.customer.cart.CartFragment"
+        tools:layout="@layout/fragment_cart" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.android.ui.customer.profile.ProfileFragment"
+        tools:layout="@layout/fragment_profile" />
+
+    <fragment
+        android:id="@+id/petListFragment"
+        android:name="com.example.android.ui.customer.pet.PetListFragment"
+        tools:layout="@layout/fragment_pet_list" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.android.ui.auth.login.LoginFragment"
+        tools:layout="@layout/fragment_login" />
+
+    <fragment
+        android:id="@+id/petDetailFragment"
+        android:name="com.example.android.ui.customer.pet.PetDetailFragment"
+        tools:layout="@layout/fragment_pet_detail" />
+
+    <fragment
+        android:id="@+id/petFormFragment"
+        android:name="com.example.android.ui.customer.pet.PetFormFragment"
+        tools:layout="@layout/fragment_pet_form" />
+
+    <fragment
+        android:id="@+id/appointmentListFragment"
+        android:name="com.example.android.ui.customer.appointment.AppointmentListFragment"
+        tools:layout="@layout/fragment_appointment_list" />
+
+    <fragment
+        android:id="@+id/appointmentCreateFragment"
+        android:name="com.example.android.ui.customer.appointment.AppointmentCreateFragment"
+        tools:layout="@layout/fragment_appointment_create" />
+
+    <fragment
+        android:id="@+id/appointmentDetailFragment"
+        android:name="com.example.android.ui.customer.appointment.AppointmentDetailFragment"
+        tools:layout="@layout/fragment_appointment_detail" />
+
+    <fragment
+        android:id="@+id/orderListFragment"
+        android:name="com.example.android.ui.customer.order.OrderListFragment"
+        tools:layout="@layout/fragment_order_list" />
+
+    <fragment
+        android:id="@+id/orderDetailFragment"
+        android:name="com.example.android.ui.customer.order.OrderDetailFragment"
+        tools:layout="@layout/fragment_order_detail" />
+
+    <fragment
+        android:id="@+id/productDetailFragment"
+        android:name="com.example.android.ui.customer.product.ProductDetailFragment"
+        tools:layout="@layout/fragment_product_detail" />
+
+    <fragment
+        android:id="@+id/serviceDetailFragment"
+        android:name="com.example.android.ui.customer.service.ServiceDetailFragment"
+        tools:layout="@layout/fragment_service_detail" />
+
+    <fragment
+        android:id="@+id/promotionListFragment"
+        android:name="com.example.android.ui.customer.promotion.PromotionListFragment"
+        tools:layout="@layout/fragment_promotion_list" />
+
+    <fragment
+        android:id="@+id/reviewCreateFragment"
+        android:name="com.example.android.ui.customer.review.ReviewCreateFragment"
+        tools:layout="@layout/fragment_review_create" />
+
+</navigation>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#F3F4F6" />
+            <corners android:radius="@dimen/radius_medium" />
+        </shape>
+    </item>
+    <item
+        android:drawable="@drawable/ic_pet"
+        android:gravity="center"
+        android:alpha="0.3"
+        android:width="48dp"
+        android:height="48dp" />
+</layer-list>

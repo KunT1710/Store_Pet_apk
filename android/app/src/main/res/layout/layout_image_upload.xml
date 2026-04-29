@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Upload Area -->
+    <FrameLayout
+        android:id="@+id/frameUpload"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/card_image_height_large"
+        android:background="@drawable/bg_dashed_border"
+        android:clickable="true"
+        android:focusable="true">
+
+        <androidx.constraintlayout.widget.ConstraintLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/ivUploadIcon"
+                android:layout_width="@dimen/space_48"
+                android:layout_height="@dimen/space_48"
+                android:src="@drawable/ic_upload"
+                android:tint="@color/secondary"
+                app:layout_constraintBottom_toTopOf="@id/tvUploadHint"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent"
+                app:layout_constraintVertical_chainStyle="packed"
+                tools:ignore="ContentDescription,UseAppTint" />
+
+            <TextView
+                android:id="@+id/tvUploadHint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/space_8"
+                android:fontFamily="@font/poppins_regular"
+                android:text="Nhấn để tải ảnh lên"
+                android:textColor="@color/text_hint"
+                android:textSize="@dimen/text_14"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/ivUploadIcon" />
+
+        </androidx.constraintlayout.widget.ConstraintLayout>
+
+        <!-- Preview Image -->
+        <ImageView
+            android:id="@+id/ivPreview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            tools:ignore="ContentDescription"
+            tools:visibility="visible" />
+
+        <!-- Remove Button -->
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/fabRemove"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:layout_margin="@dimen/space_8"
+            android:src="@drawable/ic_close"
+            android:visibility="gone"
+            app:backgroundTint="@color/error"
+            app:fabCustomSize="@dimen/space_32"
+            app:maxImageSize="@dimen/icon_small"
+            app:tint="@color/white"
+            tools:ignore="ContentDescription"
+            tools:visibility="visible" />
+
+    </FrameLayout>
+
+    <!-- Loading Indicator -->
+    <ProgressBar
+        android:id="@+id/progressUpload"
+        style="@style/Widget.AppCompat.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/space_4"
+        android:layout_marginTop="@dimen/space_8"
+        android:max="100"
+        android:progressDrawable="@drawable/progress_usage"
+        android:visibility="gone"
+        tools:ignore="ContentDescription"
+        tools:progress="50"
+        tools:visibility="visible" />
+
+</LinearLayout>

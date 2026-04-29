@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_badge_warning"
+        android:fontFamily="@font/poppins_medium"
+        android:paddingHorizontal="@dimen/space_12"
+        android:paddingVertical="@dimen/space_6"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_12"
+        tools:text="Chờ xử lý" />
+
+</FrameLayout>

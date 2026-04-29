@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_admin"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.android.ui.admin.dashboard.DashboardFragment"
+        tools:layout="@layout/fragment_dashboard" />
+
+    <fragment
+        android:id="@+id/productManageFragment"
+        android:name="com.example.android.ui.admin.product.ProductManageFragment"
+        tools:layout="@layout/fragment_product_manage" />
+
+    <fragment
+        android:id="@+id/serviceManageFragment"
+        android:name="com.example.android.ui.admin.service.ServiceManageFragment"
+        tools:layout="@layout/fragment_service_manage" />
+
+    <fragment
+        android:id="@+id/orderManageFragment"
+        android:name="com.example.android.ui.admin.order.OrderManageFragment"
+        tools:layout="@layout/fragment_order_manage" />
+
+    <fragment
+        android:id="@+id/petManageFragment"
+        android:name="com.example.android.ui.admin.pet.PetManageFragment"
+        tools:layout="@layout/fragment_pet_manage" />
+
+    <fragment
+        android:id="@+id/customerManageFragment"
+        android:name="com.example.android.ui.admin.customer.CustomerManageFragment"
+        tools:layout="@layout/fragment_customer_manage" />
+
+    <fragment
+        android:id="@+id/staffManageFragment"
+        android:name="com.example.android.ui.admin.staff.StaffManageFragment"
+        tools:layout="@layout/fragment_staff_manage" />
+
+    <fragment
+        android:id="@+id/promotionManageFragment"
+        android:name="com.example.android.ui.admin.promotion.PromotionManageFragment"
+        tools:layout="@layout/fragment_promotion_manage" />
+
+    <fragment
+        android:id="@+id/reviewManageFragment"
+        android:name="com.example.android.ui.admin.review.ReviewManageFragment"
+        tools:layout="@layout/fragment_review_manage" />
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.android.ui.auth.login.LoginFragment"
+        tools:layout="@layout/fragment_login" />
+
+</navigation>

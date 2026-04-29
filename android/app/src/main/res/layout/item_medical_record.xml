@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_12"
+    android:clickable="true"
+    android:focusable="true"
+    app:cardBackgroundColor="@color/surface"
+    app:cardCornerRadius="@dimen/radius_large"
+    app:cardElevation="@dimen/elevation_low">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/space_16">
+
+        <!-- Date Icon -->
+        <ImageView
+            android:id="@+id/ivDateIcon"
+            android:layout_width="@dimen/icon_medium"
+            android:layout_height="@dimen/icon_medium"
+            android:src="@drawable/ic_calendar"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/primary" />
+
+        <!-- Visit Date -->
+        <TextView
+            android:id="@+id/tvVisitDate"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_12"
+            android:fontFamily="@font/poppins_semibold"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_15"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/ivHasNotes"
+            app:layout_constraintStart_toEndOf="@id/ivDateIcon"
+            app:layout_constraintTop_toTopOf="@id/ivDateIcon"
+            tools:text="15 Tháng 3, 2024" />
+
+        <!-- Notes Indicator -->
+        <ImageView
+            android:id="@+id/ivHasNotes"
+            android:layout_width="@dimen/icon_small"
+            android:layout_height="@dimen/icon_small"
+            android:src="@drawable/ic_note"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:tint="@color/text_secondary"
+            tools:visibility="visible" />
+
+        <!-- Diagnosis Label -->
+        <TextView
+            android:id="@+id/tvDiagnosisLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_12"
+            android:layout_marginTop="@dimen/space_8"
+            android:text="@string/diagnosis"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_12"
+            app:layout_constraintStart_toEndOf="@id/ivDateIcon"
+            app:layout_constraintTop_toBottomOf="@id/tvVisitDate" />
+
+        <!-- Diagnosis -->
+        <TextView
+            android:id="@+id/tvDiagnosis"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_4"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_13"
+            app:layout_constraintBottom_toBottomOf="@id/tvDiagnosisLabel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvDiagnosisLabel"
+            app:layout_constraintTop_toTopOf="@id/tvDiagnosisLabel"
+            tools:text="Viêm da nhẹ" />
+
+        <!-- Symptoms -->
+        <TextView
+            android:id="@+id/tvSymptoms"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_12"
+            android:layout_marginTop="@dimen/space_8"
+            android:ellipsize="end"
+            android:maxLines="2"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_13"
+            android:visibility="gone"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/ivDateIcon"
+            app:layout_constraintTop_toBottomOf="@id/tvDiagnosisLabel"
+            tools:text="Triệu chứng: Ngứa, rụng lông"
+            tools:visibility="visible" />
+
+        <!-- Treatment Label -->
+        <TextView
+            android:id="@+id/tvTreatmentLabel"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_12"
+            android:layout_marginTop="@dimen/space_8"
+            android:text="@string/treatment"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_12"
+            android:visibility="gone"
+            app:layout_constraintStart_toEndOf="@id/ivDateIcon"
+            app:layout_constraintTop_toBottomOf="@id/tvSymptoms"
+            tools:visibility="visible" />
+
+        <!-- Treatment -->
+        <TextView
+            android:id="@+id/tvTreatment"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/space_4"
+            android:textColor="@color/text_primary"
+            android:textSize="@dimen/text_13"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="@id/tvTreatmentLabel"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/tvTreatmentLabel"
+            app:layout_constraintTop_toTopOf="@id/tvTreatmentLabel"
+            tools:text="Thuốc bôi, thuốc uống"
+            tools:visibility="visible" />
+
+        <!-- Divider -->
+        <View
+            android:id="@+id/divider"
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_marginTop="@dimen/space_12"
+            android:background="@color/divider"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/tvTreatmentLabel" />
+
+        <!-- Staff Name -->
+        <TextView
+            android:id="@+id/tvStaff"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:drawablePadding="@dimen/space_4"
+            android:textColor="@color/text_secondary"
+            android:textSize="@dimen/text_12"
+            app:drawableStartCompat="@drawable/ic_doctor"
+            app:drawableTint="@color/text_secondary"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/divider"
+            tools:text="BS. Nguyễn Văn A" />
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

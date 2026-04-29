@@ -3,11 +3,323 @@
     <string name="app_name">Store Pet</string>
     <string name="welcome_message">Chăm sóc thú cưng của bạn</string>
     <string name="splash_loading">Đang tải…</string>
-    
+
     <!-- Navigation -->
     <string name="nav_home">Trang chủ</string>
     <string name="nav_pets">Thú cưng</string>
     <string name="nav_shop">Cửa hàng</string>
     <string name="nav_appointments">Lịch hẹn</string>
-    <string name="nav_chat">Chat</string>
+    <string name="nav_profile">Tài khoản</string>
+
+    <!-- Auth -->
+    <string name="login">Đăng nhập</string>
+    <string name="register">Đăng ký</string>
+    <string name="forgot_password">Quên mật khẩu?</string>
+    <string name="welcome_back">Chào mừng bạn quay trở lại!</string>
+    <string name="or">hoặc</string>
+    <string name="email">Email</string>
+    <string name="password">Mật khẩu</string>
+    <string name="confirm_password">Xác nhận mật khẩu</string>
+    <string name="name">Họ và tên</string>
+    <string name="phone">Số điện thoại</string>
+    <string name="dont_have_account">Bạn chưa có tài khoản?</string>
+    <string name="already_have_account">Bạn đã có tài khoản?</string>
+    <string name="register_now">Đăng ký ngay</string>
+    <string name="login_now">Đăng nhập ngay</string>
+    <string name="back_to_login">Quay lại đăng nhập</string>
+    <string name="send_link">Gửi liên kết</string>
+    <string name="agree_terms">Tôi đồng ý với Điều khoản sử dụng và Chính sách bảo mật</string>
+    <string name="forgot_password_sent">Đã gửi link đặt lại mật khẩu!</string>
+
+    <!-- Auth Success/Error -->
+    <string name="login_success">Đăng nhập thành công!</string>
+    <string name="logout_success">Đăng xuất thành công!</string>
+    <string name="login_failed">Đăng nhập thất bại!</string>
+    <string name="login_required">Yêu cầu đăng nhập</string>
+    <string name="login_required_message">Bạn cần đăng nhập để thực hiện hành động này.</string>
+    <string name="register_success">Đăng ký thành công!</string>
+    <string name="register_failed">Đăng ký thất bại!</string>
+
+    <!-- Validation Errors -->
+    <string name="error_name_required">Vui lòng nhập họ tên</string>
+    <string name="error_email_required">Vui lòng nhập email</string>
+    <string name="error_email_invalid">Email không hợp lệ</string>
+    <string name="error_phone_required">Vui lòng nhập số điện thoại</string>
+    <string name="error_password_required">Vui lòng nhập mật khẩu</string>
+    <string name="error_password_short">Mật khẩu phải có ít nhất 6 ký tự</string>
+    <string name="error_password_too_short">Mật khẩu quá ngắn (tối thiểu 6 ký tự)</string>
+    <string name="error_password_mismatch">Mật khẩu xác nhận không khớp</string>
+    <string name="error_current_password_required">Vui lòng nhập mật khẩu hiện tại</string>
+    <string name="error_new_password_required">Vui lòng nhập mật khẩu mới</string>
+    <string name="error_agree_terms">Vui lòng đồng ý với điều khoản</string>
+    <string name="error_email_not_found">Không tìm thấy tài khoản!</string>
+    <string name="error_network">Lỗi: %s</string>
+
+    <!-- Home -->
+    <string name="hello">Xin chào!</string>
+    <string name="search_hint">Tìm kiếm dịch vụ, sản phẩm…</string>
+    <string name="quick_services">Dịch vụ nhanh</string>
+    <string name="popular_services">Dịch vụ phổ biến</string>
+    <string name="sale_products">Sản phẩm khuyến mãi</string>
+    <string name="pet_tips">Mẹo chăm sóc thú cưng</string>
+    <string name="see_all">Xem tất cả</string>
+
+    <!-- Pets -->
+    <string name="my_pets">Thú cưng của tôi</string>
+    <string name="add_pet">Thêm thú cưng</string>
+    <string name="edit_pet">Chỉnh sửa thú cưng</string>
+    <string name="no_pets">Chưa có thú cưng nào</string>
+    <string name="no_pets_hint">Thêm thú cưng để đặt dịch vụ</string>
+    <string name="pet_name">Tên thú cưng</string>
+    <string name="pet_type">Loại</string>
+    <string name="pet_breed">Giống</string>
+    <string name="pet_gender">Giới tính</string>
+    <string name="pet_age">Tuổi</string>
+    <string name="pet_weight">Cân nặng</string>
+    <string name="pet_color">Màu lông</string>
+    <string name="pet_health">Tình trạng sức khỏe</string>
+    <string name="male">Đực</string>
+    <string name="female">Cái</string>
+    <string name="select_pet_type">Chọn loại thú cưng</string>
+    <string name="select_breed">Chọn giống</string>
+    <string name="update">Cập nhật</string>
+
+    <!-- Services & Products -->
+    <string name="services">Dịch vụ</string>
+    <string name="products">Sản phẩm</string>
+    <string name="all">Tất cả</string>
+    <string name="grooming">Grooming</string>
+    <string name="spa">Spa</string>
+    <string name="medical">Y tế</string>
+    <string name="food">Thức ăn</string>
+    <string name="duration">Thời lượng</string>
+    <string name="price">Giá</string>
+    <string name="in_stock">Còn hàng</string>
+    <string name="out_of_stock">Hết hàng</string>
+    <string name="add_to_cart">Thêm vào giỏ</string>
+
+    <!-- Appointments -->
+    <string name="appointments">Lịch hẹn</string>
+    <string name="appointment_detail">Chi tiết lịch hẹn</string>
+    <string name="upcoming">Sắp tới</string>
+    <string name="completed">Đã hoàn thành</string>
+    <string name="cancelled">Đã hủy</string>
+    <string name="book_appointment">Đặt lịch</string>
+    <string name="no_appointments">Chưa có lịch hẹn nào</string>
+    <string name="book_now">Đặt lịch ngay</string>
+    <string name="login_to_book">Đăng nhập để đặt lịch</string>
+    <string name="book_again">Đặt lại</string>
+    <string name="select_pet">Chọn thú cưng</string>
+    <string name="select_service">Chọn dịch vụ</string>
+    <string name="select_date">Chọn ngày</string>
+    <string name="select_time">Chọn giờ</string>
+    <string name="notes">Ghi chú</string>
+    <string name="cancel_appointment">Hủy lịch hẹn</string>
+    <string name="cancel_appointment_confirmation">Bạn có chắc chắn muốn hủy lịch hẹn này không?</string>
+    <string name="appointment_cancelled">Đã hủy lịch hẹn thành công</string>
+    <string name="reason_cancel_hint">Nhập lý do hủy (không bắt buộc)</string>
+    <string name="review_now">Đánh giá ngay</string>
+    <string name="error_appointment_not_found">Không tìm thấy thông tin lịch hẹn</string>
+
+    <!-- Profile -->
+    <string name="profile">Hồ sơ</string>
+    <string name="edit_profile">Chỉnh sửa hồ sơ</string>
+    <string name="change_password">Đổi mật khẩu</string>
+    <string name="address">Địa chỉ</string>
+    <string name="my_addresses">Địa chỉ của tôi</string>
+    <string name="notifications">Thông báo</string>
+    <string name="privacy_policy">Chính sách bảo mật</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="profile_updated">Cập nhật hồ sơ thành công!</string>
+    <string name="password_changed">Đổi mật khẩu thành công!</string>
+    <string name="loyalty_points">Điểm tích lũy</string>
+
+    <!-- Common -->
+    <string name="save">Lưu</string>
+    <string name="cancel">Hủy</string>
+    <string name="delete">Xóa</string>
+    <string name="edit">Sửa</string>
+    <string name="confirm">Xác nhận</string>
+    <string name="success">Thành công</string>
+    <string name="error">Lỗi</string>
+    <string name="loading">Đang tải…</string>
+    <string name="retry">Thử lại</string>
+    <string name="no_data">Không có dữ liệu</string>
+    <string name="view_detail">Xem chi tiết</string>
+    <string name="reorder">Đặt lại</string>
+    <string name="close">Đóng</string>
+    <string name="yes">Có</string>
+    <string name="no">Không</string>
+
+    <!-- Dialog -->
+    <string name="delete_confirmation_message">Bạn có chắc muốn xóa \"%s\" không?</string>
+    <string name="cancel_confirmation_message">Bạn có chắc muốn hủy \"%s\" không?</string>
+    <string name="logout_confirmation_message">Bạn có chắc muốn đăng xuất không?</string>
+    <string name="unsaved_changes">Thay đổi chưa lưu</string>
+    <string name="unsaved_changes_message">Bạn có thay đổi chưa được lưu. Bạn có muốn hủy bỏ không?</string>
+    <string name="saved_title">Đã lưu!</string>
+    <string name="saved_message">Thông tin đã được lưu thành công.</string>
+    <string name="deleted_title">Đã xóa!</string>
+    <string name="deleted_message">Mục đã được xóa thành công.</string>
+    <string name="order_created_title">Đặt hàng thành công!</string>
+    <string name="order_created_message">Cảm ơn bạn đã đặt hàng. Chúng tôi sẽ sớm liên hệ với bạn.</string>
+    <string name="appointment_created_title">Đặt lịch thành công!</string>
+    <string name="appointment_created_message">Lịch hẹn của bạn đã được đặt. Vui lòng đến đúng giờ.</string>
+    <string name="payment_success_title">Thanh toán thành công!</string>
+    <string name="payment_success_message">Thanh toán của bạn đã được xác nhận.</string>
+
+    <!-- Medical Records -->
+    <string name="medical_records">Hồ sơ y tế</string>
+    <string name="no_medical_records">Chưa có hồ sơ y tế</string>
+    <string name="no_medical_records_hint">Hồ sơ y tế của thú cưng sẽ xuất hiện tại đây.</string>
+    <string name="diagnosis">Chẩn đoán:</string>
+    <string name="treatment">Điều trị:</string>
+    <string name="symptoms">Triệu chứng:</string>
+    <string name="no_diagnosis">Chưa có chẩn đoán</string>
+    <string name="medical_record_detail">Chi tiết hồ sơ y tế</string>
+
+    <!-- Orders -->
+    <string name="orders">Đơn hàng</string>
+    <string name="order_detail">Chi tiết đơn hàng</string>
+    <string name="order_number">Đơn hàng #%s</string>
+    <string name="no_orders">Chưa có đơn hàng nào</string>
+    <string name="no_orders_hint">Các đơn hàng của bạn sẽ xuất hiện tại đây.</string>
+    <string name="pending">Chờ xác nhận</string>
+    <string name="confirmed">Đã xác nhận</string>
+    <string name="processing">Đang xử lý</string>
+    <string name="order_completed">Hoàn thành</string>
+    <string name="order_cancelled">Đã hủy</string>
+    <string name="payment_status">Trạng thái thanh toán</string>
+    <string name="paid">Đã thanh toán</string>
+    <string name="unpaid">Chưa thanh toán</string>
+    <string name="partial">Thanh toán một phần</string>
+
+    <!-- Staff -->
+    <string name="select_staff">Chọn nhân viên</string>
+    <string name="search_staff">Tìm kiếm nhân viên…</string>
+    <string name="no_staff_found">Không tìm thấy nhân viên</string>
+    <string name="staff">Nhân viên</string>
+    <string name="veterinarian">Bác sĩ thú y</string>
+    <string name="receptionist">Lễ tân</string>
+    <string name="groomer">Chuyên viên grooming</string>
+    <string name="manager">Quản lý</string>
+
+    <!-- Image Upload -->
+    <string name="upload_image">Tải lên hình ảnh</string>
+    <string name="select_image">Chọn hình ảnh</string>
+    <string name="take_photo">Chụp ảnh</string>
+    <string name="choose_from_gallery">Chọn từ thư viện</string>
+    <string name="uploading">Đang tải lên…</string>
+    <string name="upload_success">Tải lên thành công!</string>
+    <string name="upload_failed">Tải lên thất bại</string>
+    <string name="search_service">Tìm kiếm dịch vụ…</string>
+    <string name="add_new_pet">Thêm thú cưng mới</string>
+
+    <!-- Product -->
+    <string name="product_detail">Chi tiết sản phẩm</string>
+    <string name="product_description">Mô tả sản phẩm</string>
+    <string name="product_info">Thông tin sản phẩm</string>
+    <string name="reviews">Đánh giá</string>
+    <string name="see_all_reviews">Xem tất cả</string>
+    <string name="brand">Thương hiệu</string>
+    <string name="weight">Trọng lượng</string>
+    <string name="origin">Xuất xứ</string>
+    <string name="sold_count">Đã bán %s</string>
+
+    <!-- Cart -->
+    <string name="cart">Giỏ hàng</string>
+    <string name="cart_empty">Giỏ hàng trống</string>
+    <string name="cart_empty_hint">Hãy thêm sản phẩm vào giỏ hàng</string>
+    <string name="clear_all">Xóa tất cả</string>
+    <string name="subtotal">Tạm tính</string>
+    <string name="discount">Giảm giá</string>
+    <string name="total">Tổng cộng</string>
+    <string name="checkout">Thanh toán</string>
+    <string name="promo_code">Nhập mã giảm giá</string>
+    <string name="apply">Áp dụng</string>
+    <string name="item_count">%d sản phẩm</string>
+
+    <!-- Search -->
+    <string name="search_product">Tìm kiếm sản phẩm…</string>
+    <string name="no_product_found">Không tìm thấy sản phẩm</string>
+    <string name="try_different_keyword">Thử tìm kiếm với từ khóa khác</string>
+
+    <!-- Promotion -->
+    <string name="promotion">Khuyến mãi</string>
+    <string name="create_promotion">Tạo khuyến mãi</string>
+    <string name="edit_promotion">Sửa khuyến mãi</string>
+    <string name="no_promotions">Chưa có khuyến mãi nào</string>
+    <string name="promotion_hint">Các chương trình khuyến mãi sẽ xuất hiện tại đây</string>
+    <string name="promotion_name">Tên khuyến mãi</string>
+    <string name="promotion_description">Mô tả</string>
+    <string name="discount_type">Loại giảm giá</string>
+    <string name="discount_percent">Phần trăm (%)</string>
+    <string name="discount_fixed">Số tiền cố định (đ)</string>
+    <string name="discount_value">Giá trị giảm</string>
+    <string name="max_discount">Giảm tối đa (đ)</string>
+    <string name="min_order">Đơn hàng tối thiểu (đ)</string>
+    <string name="date_range">Thời gian áp dụng</string>
+    <string name="start_date">Ngày bắt đầu</string>
+    <string name="end_date">Ngày kết thúc</string>
+    <string name="usage_limit">Số lượt sử dụng tối đa</string>
+    <string name="usage_count">Đã sử dụng</string>
+    <string name="activate_now">Kích hoạt ngay</string>
+    <string name="save_promotion">Lưu khuyến mãi</string>
+    <string name="delete_promotion">Xóa khuyến mãi</string>
+    <string name="delete_promotion_confirm">Bạn có chắc muốn xóa khuyến mãi \"%s\" không?</string>
+    <string name="banner">Hình ảnh banner</string>
+    <string name="upload_banner">Nhấn để tải lên banner</string>
+    <string name="active">Đang hoạt động</string>
+    <string name="inactive">Tạm dừng</string>
+
+    <!-- Admin -->
+    <string name="my_orders">Đơn hàng của tôi</string>
+    <string name="settings">Cài đặt</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="customers">Khách hàng</string>
+    <string name="today_appointments">Lịch hẹn hôm nay</string>
+    <string name="monthly_revenue">Doanh thu tháng</string>
+    <string name="recent_appointments">Lịch hẹn gần đây</string>
+    <string name="low_stock_warning">Cảnh báo</string>
+    <string name="error_no_permission">Bạn không có quyền thực hiện hành động này</string>
+    <string name="error_loading_dashboard">Bạn không có quyền xem dashboard</string>
+    <string name="call_customer">Gọi khách hàng</string>
+    <string name="call_customer_message">Bạn có muốn gọi cho khách hàng qua số %s không?</string>
+    <string name="call">Gọi</string>
+    <string name="selected_count">Đã chọn %d</string>
+    <string name="exporting">Đang xuất báo cáo...</string>
+
+    <!-- Pets -->
+    <string name="pet_info">Thông tin thú cưng</string>
+    <string name="error_pet_not_found">Không tìm thấy thông tin thú cưng</string>
+    <string name="delete_pet">Xóa thú cưng</string>
+    <string name="pet_deleted">Đã xóa thú cưng thành công</string>
+    <string name="unknown_service">Dịch vụ không xác định</string>
+    <string name="placeholder_pet_name">Thú cưng</string>
+    <string name="error_product_not_found">Không tìm thấy thông tin sản phẩm</string>
+    <string name="error_service_not_found">Không tìm thấy thông tin dịch vụ</string>
+    <string name="added_to_cart">Đã thêm vào giỏ hàng</string>
+    <string name="add_to_cart_failed">Thêm vào giỏ hàng thất bại</string>
+    <string name="expires_on">Hết hạn vào: %s</string>
+    <string name="expired">Đã hết hạn</string>
+    <string name="promotion_applied">Đã áp dụng mã: %s</string>
+    <string name="back">Quay lại</string>
+    <string name="review_submitted">Gửi đánh giá thành công!</string>
+    <string name="error_review_required">Vui lòng nhập nội dung đánh giá</string>
+    <string name="error_review_too_short">Nội dung đánh giá quá ngắn (tối thiểu 10 ký tự)</string>
+    <string name="search">Tìm kiếm</string>
+    <string name="filter">Lọc</string>
+    <string name="error_loading_customers">Không thể tải danh sách khách hàng</string>
+    <string name="empty_customer_list">Không có khách hàng nào</string>
+    <string name="overdue">Quá hạn</string>
+    <string name="vaccinated_on">Đã tiêm ngày: %s</string>
+    <string name="next_dose">Mũi tiếp theo: %s</string>
+    <string name="change_avatar">Đổi ảnh đại diện</string>
+    <string name="guest">Khách</string>
+    <string name="hello_user">Chào, %s</string>
+    <string name="logout_confirmation">Bạn có chắc chắn muốn đăng xuất không?</string>
+    <string name="stock_quantity_format">Tồn kho: %1$d (Ngưỡng: %2$d)</string>
+    <string name="booking_count">%1$d lượt đặt</string>
+    <string name="error_loading">Đã xảy ra lỗi khi tải dữ liệu</string>
+    <string name="appointment_created">Đặt lịch hẹn thành công</string>
 </resources>
